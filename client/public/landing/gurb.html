@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <script>
   // Fast lane: nuqat.app/gurb?go=1 sends phones straight to the right store. Without ?go=1 the page shows as normal.
-  if (new URLSearchParams(location.search).get("go") === "1") {
+  // Source tag: add &s=tiktok (or instagram, whatsapp, snapchat, x) so the App Store (Campaigns) and Google Play report where visits came from.
+  // A plain ?go=1 with no s is the printed QR code, so it is counted as "qr".
+  var q = new URLSearchParams(location.search);
+  if (q.get("go") === "1") {
     var ua = navigator.userAgent || "";
-    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) location.replace("https://apps.apple.com/app/id6759164131");
-    else if (/Android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=sa.nuqat.gurb");
+    var src = (q.get("s") || "qr").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "qr";
+    var ref = encodeURIComponent("utm_source=" + src + "&utm_medium=link&utm_campaign=gurb");
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) location.replace("https://apps.apple.com/app/apple-store/id6759164131?pt=128539488&ct=" + src + "&mt=8");
+    else if (/Android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=sa.nuqat.gurb&referrer=" + ref);
   }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
