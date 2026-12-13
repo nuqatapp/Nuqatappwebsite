@@ -11,7 +11,13 @@
     var ua = navigator.userAgent || "";
     var src = (q.get("s") || "qr").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "qr";
     var ref = encodeURIComponent("utm_source=" + src + "&utm_medium=link&utm_campaign=gurb");
-    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) location.replace("https://apps.apple.com/app/apple-store/id6759164131?pt=128539488&ct=" + src + "&mt=8");
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
+      // iPhone: open the App Store app itself (itms-apps). A plain https apps.apple.com link only shows Apple's web page
+      // inside in-app browsers (the Claude app, TikTok, Instagram). If the App Store app did not open, fall back to that web page.
+      var appPath = "apps.apple.com/app/apple-store/id6759164131?pt=128539488&ct=" + src + "&mt=8";
+      location.href = "itms-apps://" + appPath;
+      setTimeout(function () { if (!document.hidden) location.replace("https://" + appPath); }, 2500);
+    }
     else if (/Android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=sa.nuqat.gurb&referrer=" + ref);
   }
 </script>
