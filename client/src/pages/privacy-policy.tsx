@@ -66,8 +66,8 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
     appNameArabic: "هيكسا آوت",
     appNameEnglish: "Hexa Out",
     slug: "hexa-out",
-    lastUpdated: "March 1, 2026",
-    lastUpdatedAr: "1 مارس 2026",
+    lastUpdated: "December 19, 2026",
+    lastUpdatedAr: "19 ديسمبر 2026",
     sectionsAr: [
       {
         title: "1) النطاق",
@@ -85,7 +85,7 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
           { title: "ب) بيانات اللعب والتطبيق, تخزن محليا قدر الإمكان", items: ["التقدم, العملات, المعززات, عدد المحاولات, الإعدادات.", "غالبا تخزن على جهازك. عند حذف التطبيق أو مسح بياناته قد يتم حذف البيانات المحلية."] },
           { title: "ج) بيانات الإعلانات ومعرفات الجهاز, عبر خدمات إعلانات Google", items: ["تستخدم Hexa Out خدمات إعلانات Google, مثل Google AdMob, لعرض الإعلانات. قد تقوم هذه الخدمات تلقائيا بجمع:", "معرفات الجهاز مثل معرّف الإعلانات.", "عنوان IP, وقد يستخدم لتقدير الموقع بشكل تقريبي.", "إشارات التفاعل داخل التطبيق, مثل عرض الإعلان والنقر وقياس الأداء وإشارات منع الاحتيال.", "معلومات الجهاز, مثل نوع الجهاز وإصدار النظام واللغة.", "بيانات التشخيص والقياس المتعلقة بالإعلانات."] }
         ],
-        bold: "قد تستخدم Google هذه المعلومات لتخصيص الإعلانات حيثما يسمح النظام, وقياس الأداء, ومنع الاحتيال."
+        bold: "تطلب Hexa Out من Google عرض إعلانات غير مخصصة فقط. قد تستخدم Google هذه المعلومات لقياس أداء الإعلانات ومنع الاحتيال."
       },
       {
         title: "4) كيفية استخدام المعلومات",
@@ -114,7 +114,7 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
       {
         title: "10) خصوصية الأطفال",
         content: "اللعبة غير موجهة للأطفال دون 13 سنة. لا نجمع عن علم بيانات شخصية من الأطفال دون 13 سنة. إذا اعتقدت أن طفلا قدم بيانات شخصية, تواصل معنا لطلب الحذف.",
-        bold: "إذا كان التطبيق موجها للأطفال, يجب تعطيل الإعلانات المخصصة وضبط إعدادات الإعلانات بما يتوافق مع المتطلبات ذات الصلة."
+        bold: "تعرض Hexa Out إعلانات غير مخصصة فقط, لكل اللاعبين."
       },
       {
         title: "11) حقوقك",
@@ -154,7 +154,7 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
           { title: "B) Gameplay and app data, stored locally where possible", items: ["Progress, coins, boosters, lives, settings.", "Typically stored on your device. If you delete the app or clear app data, local data may be removed."] },
           { title: "C) Advertising and device identifiers, via Google advertising services", items: ["Hexa Out uses Google advertising services, for example Google AdMob, to show ads. These services may automatically collect:", "Device identifiers such as the Advertising ID.", "IP address, which may be used for approximate location.", "App interaction signals, such as ad views, clicks, performance, and fraud prevention signals.", "Device information, such as device type, OS version, and language.", "Ad diagnostics and measurement data."] }
         ],
-        bold: "Google may use this information to personalize ads where permitted, measure ad performance, and prevent fraud."
+        bold: "Hexa Out asks Google to show non-personalized ads only. Google may use this information to measure ad performance and prevent fraud."
       },
       {
         title: "4) How We Use Information",
@@ -183,7 +183,7 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
       {
         title: "10) Children's Privacy",
         content: "Hexa Out is not intended for children under 13. We do not knowingly collect personal data from children under 13. If you believe a child provided personal data, contact us to request deletion.",
-        bold: "If the app is directed to children, personalized ads must be disabled and ad settings must be configured for child directed treatment where required."
+        bold: "Hexa Out shows non-personalized ads only, to every player."
       },
       {
         title: "11) Your Rights",
