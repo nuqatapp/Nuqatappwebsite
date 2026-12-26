@@ -162,7 +162,7 @@ export const SITE_CONFIG = {
 
 // Social links shown in the footer. Leave a url empty to hide that platform.
 export const SOCIAL_LINKS: { label: string; url: string }[] = [
-  { label: 'TikTok', url: 'https://www.tiktok.com/@nuqat.app' },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@nuqatapp' },
   { label: 'Instagram', url: 'https://www.instagram.com/nuqat.app/' },
   { label: 'Snapchat', url: 'https://www.snapchat.com/add/nuqatapp' },
   { label: 'X', url: 'https://x.com/nuqatapp' },
