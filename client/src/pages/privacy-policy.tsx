@@ -13,6 +13,8 @@ interface PrivacySection {
   content: string | string[];
   subsections?: { title: string; items: string[] }[];
   bold?: string;
+  /** Optional link shown at the end of the section. */
+  link?: { text: string; url: string };
 }
 
 interface PrivacyData {
@@ -63,74 +65,148 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
     sectionsEn: []
   },
   "hexa-out": {
+    // Checked against the game code (nuqatapp/hexaoutv2, build 1.4.0 (16)) on 30 Dec 2026.
+    // If the game changes what it saves, sends or shows (ads, consent question,
+    // purchases, analytics), update both languages here and the two dates below.
     appNameArabic: "هيكسا آوت",
     appNameEnglish: "Hexa Out",
     slug: "hexa-out",
-    lastUpdated: "December 19, 2026",
-    lastUpdatedAr: "19 ديسمبر 2026",
+    lastUpdated: "December 30, 2026",
+    lastUpdatedAr: "30 ديسمبر 2026",
     sectionsAr: [
       {
         title: "1) النطاق",
-        content: "توضح هذه السياسة كيفية تعامل لعبة Hexa Out مع المعلومات عند استخدامها على جهازك داخل المملكة العربية السعودية."
+        content: "توضح هذه السياسة كيف تتعامل لعبة هيكسا آوت مع المعلومات عندما تلعبها على جوالك، في أي بلد."
       },
       {
-        title: "2) بدون حساب, بدون تسجيل دخول",
-        content: "لا تتطلب Hexa Out إنشاء حساب أو تسجيل دخول. يمكنك اللعب بدون تسجيل."
+        title: "2) بدون حساب، بدون تسجيل دخول",
+        content: "لا تتطلب هيكسا آوت إنشاء حساب أو تسجيل دخول. يمكنك اللعب بدون حساب. لا تطلب اللعبة اسمك أو بريدك الإلكتروني أو موقعك أو الكاميرا أو الميكروفون أو صورك أو جهات اتصالك."
       },
       {
-        title: "3) المعلومات التي نجمعها",
-        content: "تم تصميم اللعبة لتقليل جمع البيانات قدر الإمكان. قد تتعامل اللعبة مع التالي:",
+        title: "3) المعلومات التي تتعامل معها اللعبة",
+        content: "صُممت هيكسا آوت لتستخدم أقل قدر ممكن من البيانات. هذا ما تتعامل معه:",
         subsections: [
-          { title: "أ) معلومات تقدمها أنت", items: ["رسائل الدعم التي ترسلها لنا, بما في ذلك أي محتوى تختار مشاركته."] },
-          { title: "ب) بيانات اللعب والتطبيق, تخزن محليا قدر الإمكان", items: ["التقدم, العملات, المعززات, عدد المحاولات, الإعدادات.", "غالبا تخزن على جهازك. عند حذف التطبيق أو مسح بياناته قد يتم حذف البيانات المحلية."] },
-          { title: "ج) بيانات الإعلانات ومعرفات الجهاز, عبر خدمات إعلانات Google", items: ["تستخدم Hexa Out خدمات إعلانات Google, مثل Google AdMob, لعرض الإعلانات. قد تقوم هذه الخدمات تلقائيا بجمع:", "معرفات الجهاز مثل معرّف الإعلانات.", "عنوان IP, وقد يستخدم لتقدير الموقع بشكل تقريبي.", "إشارات التفاعل داخل التطبيق, مثل عرض الإعلان والنقر وقياس الأداء وإشارات منع الاحتيال.", "معلومات الجهاز, مثل نوع الجهاز وإصدار النظام واللغة.", "بيانات التشخيص والقياس المتعلقة بالإعلانات."] }
+          {
+            title: "أ) معلومات قد تصلنا",
+            items: [
+              "إذا راسلتنا بالبريد الإلكتروني لطلب الدعم، يصلنا عنوان بريدك وما تكتبه.",
+              "إذا وافقت في إعدادات جوالك على مشاركة تقارير التطبيقات مع المطورين، فقد ترسل لنا Apple أو Google تقارير أعطال لا تذكر اسمك.",
+            ]
+          },
+          {
+            title: "ب) بيانات اللعب، محفوظة على جوالك فقط",
+            items: [
+              "المراحل التي أنهيتها، والنجوم، وأفضل عدد حركات، والتلميحات المستخدمة، والعملات، والمساعدات، والإعدادات مثل الصوت والاهتزاز واللغة.",
+              "تبقى هذه البيانات على جوالك. لا ترسلها اللعبة إلينا، ولا يمكننا رؤيتها.",
+              "تُشترى المساعدات بعملات من داخل اللعبة. لا يوجد في هيكسا آوت أي شراء بمال حقيقي.",
+            ]
+          },
+          {
+            title: "ج) بيانات تصل إلى Google من أجل الإعلانات",
+            items: [
+              "تحتوي هيكسا آوت على Google AdMob، وهي خدمة من Google لعرض الإعلانات. قد تتصل اللعبة بخدمة Google عند فتحها وعندما تطلب إعلانًا، حتى لو لم يظهر أي إعلان. وقد تجمع Google عندها:",
+              "معرّفات الجهاز أو التطبيق. على iPhone، لا تطلب اللعبة إذن تتبعك، لذلك لا تحصل Google منها على معرّف الإعلانات الخاص بجهاز iPhone. على Android، قد يشمل ذلك معرّف الإعلانات.",
+              "عنوان IP، وقد يدل على موقعك التقريبي.",
+              "طريقة استخدامك للتطبيق وإعلاناته، مثل فتح التطبيق ومشاهدة إعلان أو النقر عليه.",
+              "معلومات الجهاز، مثل نوع الجهاز وإصدار النظام واللغة.",
+              "بيانات الأعطال والأداء.",
+            ]
+          },
         ],
-        bold: "تطلب Hexa Out من Google عرض إعلانات غير مخصصة فقط. قد تستخدم Google هذه المعلومات لقياس أداء الإعلانات ومنع الاحتيال."
+        bold: "تطلب هيكسا آوت من Google إعلانات غير مخصصة فقط. لا يتم اختيار هذه الإعلانات بناءً على نشاطك السابق. وقد تستخدم Google البيانات المذكورة أعلاه لعرض الإعلانات وقياسها، والحد من تكرار الإعلان نفسه، ومنع الاحتيال، وتحسين خدماتها.",
+        link: { text: "كيف تستخدم Google هذه البيانات", url: "https://policies.google.com/technologies/partner-sites?hl=ar" }
       },
       {
         title: "4) كيفية استخدام المعلومات",
-        content: ["نستخدم المعلومات من أجل:", "تشغيل اللعبة وحفظ التقدم محليا على جهازك.", "تقديم الدعم والرد على الطلبات.", "عرض الإعلانات وقياس أدائها وتحسين الإيرادات.", "تعزيز الأمن, منع الاحتيال, ومعالجة الأعطال."]
+        content: [
+          "نستخدم المعلومات من أجل:",
+          "تشغيل اللعبة وحفظ تقدمك على جوالك.",
+          "الرد على رسائل الدعم.",
+          "عرض إعلانات غير مخصصة وقياسها وتحقيق دخل منها.",
+          "الحفاظ على أمان اللعبة ومنع الاحتيال في الإعلانات.",
+        ]
       },
       {
-        title: "5) الأساس النظامي والتوافق مع نظام حماية البيانات الشخصية",
-        content: ["حيثما ينطبق نظام حماية البيانات الشخصية في السعودية واللوائح ذات الصلة, تتم المعالجة لأغراض مثل:", "تقديم الخدمة المطلوبة, تشغيل اللعبة.", "مصالح مشروعة, الأمن, منع الاحتيال, واستقرار التطبيق.", "الموافقة عند الحاجة, خصوصا فيما يتعلق بالإعلانات المخصصة."]
+        title: "5) الأساس النظامي ونظام حماية البيانات الشخصية السعودي",
+        content: [
+          "ينطبق نظام حماية البيانات الشخصية في المملكة العربية السعودية على تعاملنا مع البيانات الشخصية. إذا كنت تعيش في بلد آخر، فقد يحميك أيضًا نظام الخصوصية في بلدك. نتعامل مع البيانات الشخصية للأسباب التالية:",
+          "لنقدم لك ما طلبته، مثل الرد على رسالتك.",
+          "لمصالحنا المشروعة: إبقاء اللعبة مجانية من خلال الإعلانات، وآمنة، ومحمية من الاحتيال.",
+          "للالتزام بالأنظمة عندما تتطلب ذلك.",
+        ]
       },
       {
-        title: "6) الإعلانات, التخصيص, خياراتك",
-        content: ["يمكنك التحكم في تجربة الإعلانات:", "يمكنك تقليل تخصيص الإعلانات من إعدادات الجهاز, مثل إعدادات الإعلانات في Android.", "يمكنك إعادة تعيين معرّف الإعلانات من إعدادات الجهاز.", "إذا لا ترغب في الإعلانات الموجهة, استخدم أدوات الجهاز لتقييد التخصيص حيثما توفر."]
+        title: "6) الإعلانات وخياراتك",
+        content: [
+          "لديك هذه الخيارات:",
+          "يمكنك اللعب بدون إنترنت. لا يتم تحميل الإعلانات بدون اتصال بالإنترنت.",
+          "على iPhone، لا تطلب اللعبة أبدًا إذنًا لتتبعك عبر التطبيقات والمواقع الأخرى.",
+          "على Android، يمكنك حذف معرّف الإعلانات أو إعادة تعيينه من إعدادات جوالك.",
+        ]
       },
       {
         title: "7) مشاركة المعلومات",
-        content: ["نحن لا نبيع بياناتك الشخصية. قد نشارك معلومات محدودة فقط في الحالات التالية:", "مع خدمات إعلانات Google لعرض الإعلانات وقياسها.", "مع مزودي خدمات يساعدوننا على تشغيل التطبيق, مثل تتبع الأعطال إذا تم استخدامه.", "عند الالتزام بمتطلبات نظامية أو أوامر رسمية داخل السعودية.", "لحماية الحقوق والسلامة ومنع الاحتيال أو إساءة الاستخدام."]
+        content: [
+          "نحن لا نبيع بياناتك الشخصية. قد تصل المعلومات إلى جهات أخرى في الحالات التالية فقط:",
+          "Google، من خلال خدمة الإعلانات، كما هو موضح في القسم 3.",
+          "Google، بصفتها مزود بريدنا الإلكتروني، عندما تراسلنا.",
+          "إذا تطلب ذلك النظام أو أمر رسمي صحيح.",
+          "لحماية حقوق الناس وسلامتهم، ومنع الاحتيال أو إساءة الاستخدام.",
+        ],
+        bold: "باستثناء خدمة إعلانات Google، لا توجد في اللعبة أي خدمة للتحليلات أو لتقارير الأعطال."
       },
       {
         title: "8) مدة الاحتفاظ بالبيانات",
-        content: ["بيانات اللعب المحلية تبقى على جهازك إلى أن تحذف التطبيق أو تمسح بياناته.", "مراسلات الدعم تحتفظ بها المدة اللازمة لمعالجة الطلب والالتزام بالمتطلبات النظامية.", "البيانات التي تجمعها Google تحتفظ بها وفقا لسياسات Google."]
+        content: [
+          "مدة الاحتفاظ بالبيانات هي:",
+          "تبقى بيانات اللعب على جوالك إلى أن تحذف التطبيق أو تمسح بياناته. إذا كان جوالك يحفظ نسخًا احتياطية، فقد تبقى نسخة في نسختك الاحتياطية الخاصة.",
+          "خيار «مسح كل التقدم» في الإعدادات يمسح المراحل التي أنهيتها ونجومك، ويُبقي عملاتك ومساعداتك.",
+          "نحتفظ برسائل الدعم للمدة اللازمة للرد عليك والالتزام بالمتطلبات النظامية.",
+          "تحتفظ Google ببيانات الإعلانات وفقًا لسياساتها.",
+        ]
       },
       {
-        title: "9) نقل البيانات خارج المملكة",
-        content: "قد تتم معالجة بعض البيانات لدى مزودي خدمات, بما في ذلك Google, على خوادم خارج السعودية. عند حدوث ذلك, تتم المعالجة وفقا للمتطلبات النظامية ذات الصلة وضوابط المزود."
+        title: "9) نقل البيانات بين الدول",
+        content: "قد تعالج Google البيانات على خوادم في دول أخرى، بما في ذلك خارج المملكة العربية السعودية. عند حدوث ذلك، تنطبق المتطلبات النظامية ذات الصلة وضوابط Google."
       },
       {
         title: "10) خصوصية الأطفال",
-        content: "اللعبة غير موجهة للأطفال دون 13 سنة. لا نجمع عن علم بيانات شخصية من الأطفال دون 13 سنة. إذا اعتقدت أن طفلا قدم بيانات شخصية, تواصل معنا لطلب الحذف.",
-        bold: "تعرض Hexa Out إعلانات غير مخصصة فقط, لكل اللاعبين."
+        content: "هيكسا آوت غير موجهة للأطفال دون 13 سنة. لا نجمع عن علم بيانات شخصية من الأطفال دون 13 سنة. إذا كنت تعتقد أن طفلًا أرسل لنا بيانات شخصية، تواصل معنا وسنحذفها.",
+        bold: "تطلب هيكسا آوت من Google إعلانات غير مخصصة فقط، لكل اللاعبين."
       },
       {
         title: "11) حقوقك",
-        content: ["بحسب ما ينطبق من الأنظمة السعودية, قد تشمل حقوقك:", "الوصول إلى بياناتك الشخصية.", "طلب التصحيح.", "طلب الحذف.", "سحب الموافقة, إذا كانت المعالجة مبنية على الموافقة.", "طلب معلومات عن المعالجة والجهات المستلمة."]
+        content: [
+          "بحسب النظام المطبق في بلدك، ومنه نظام حماية البيانات الشخصية السعودي، قد يكون من حقك:",
+          "معرفة البيانات الشخصية التي لدينا عنك وكيف نستخدمها.",
+          "الحصول على نسخة منها.",
+          "أن تطلب منا تصحيحها.",
+          "أن تطلب منا حذفها.",
+          "سحب موافقتك، إذا كنا نعتمد عليها.",
+          "تقديم شكوى إلى الجهة المختصة بحماية البيانات في بلدك. في السعودية هي الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).",
+        ],
+        bold: "لاستخدام هذه الحقوق، راسلنا بالبريد الإلكتروني. ليس لدينا سوى الرسائل التي ترسلها لنا. بيانات لعبك موجودة على جوالك، وبيانات الإعلانات لدى Google."
       },
       {
         title: "12) الأمن",
-        content: "نطبق تدابير معقولة لحماية المعلومات. لا يوجد أسلوب نقل أو تخزين آمن بنسبة 100 بالمئة."
+        content: "نطبق تدابير تقنية وتنظيمية معقولة لحماية المعلومات. لا توجد طريقة نقل أو تخزين آمنة تمامًا."
       },
       {
         title: "13) تحديثات السياسة",
-        content: "قد نقوم بتحديث هذه السياسة. سيتم نشر النسخة الأحدث في صفحة المتجر أو داخل التطبيق, وسيتم تحديث تاريخ السريان."
+        content: "قد نقوم بتحديث هذه السياسة. النسخة الأحدث موجودة دائمًا في هذه الصفحة، وتاريخ آخر تحديث في أعلاها. يمكنك أيضًا فتحها من الإعدادات داخل اللعبة."
       },
       {
         title: "14) إخلاء المسؤولية",
-        content: ["إلى أقصى حد يسمح به النظام المعمول به في المملكة العربية السعودية:", "الاستخدام على مسؤوليتك — يتم توفير Hexa Out كما هي وحسب التوفر. استخدامك للعبة يكون على مسؤوليتك الخاصة.", "عدم تقديم ضمانات — نخلي مسؤوليتنا عن أي ضمانات صريحة أو ضمنية, بما في ذلك ضمانات الرواج التجاري, والملاءمة لغرض معين, وعدم التعدي, إلا إذا كان استبعاد هذه الضمانات غير مسموح به نظاما.", "عدم المسؤولية عن الأضرار غير المباشرة — لا نتحمل أي مسؤولية عن الأضرار غير المباشرة أو العرضية أو الخاصة أو التبعية أو العقابية, أو عن أي خسارة في الأرباح أو الإيرادات أو السمعة أو توقف الأعمال أو فقدان البيانات أو تلف الجهاز.", "حد المسؤولية — إذا ثبتت مسؤوليتنا, فإن إجمالي مسؤوليتنا لا يتجاوز المبلغ الذي دفعته خلال الاثني عشر شهرا السابقة. إذا لم تدفع أي مبلغ, فإن إجمالي مسؤوليتنا لا يتجاوز 100 ريال سعودي.", "خدمات الأطراف الثالثة — لسنا مسؤولين عن خدمات أو محتوى أو مواقع الأطراف الثالثة, بما في ذلك شبكات الإعلانات مثل Google.", "الاستثناءات — لا يحد هذا الإخلاء من المسؤولية عن الاحتيال أو سوء السلوك العمدي, أو أي مسؤولية لا يجوز استبعادها بموجب الأنظمة المعمول بها."]
+        content: [
+          "إلى أقصى حد يسمح به النظام المعمول به في المملكة العربية السعودية:",
+          "الاستخدام على مسؤوليتك: يتم توفير هيكسا آوت كما هي وحسب التوفر. استخدامك للعبة يكون على مسؤوليتك الخاصة.",
+          "عدم تقديم ضمانات: نخلي مسؤوليتنا عن أي ضمانات صريحة أو ضمنية، بما في ذلك ضمانات الرواج التجاري، والملاءمة لغرض معين، وعدم التعدي، إلا إذا كان استبعاد هذه الضمانات غير مسموح به نظاما.",
+          "عدم المسؤولية عن الأضرار غير المباشرة: لا نتحمل أي مسؤولية عن الأضرار غير المباشرة أو العرضية أو الخاصة أو التبعية أو العقابية، أو عن أي خسارة في الأرباح أو الإيرادات أو السمعة أو توقف الأعمال أو فقدان البيانات أو تلف الجهاز.",
+          "حد المسؤولية: إذا ثبتت مسؤوليتنا، فإن إجمالي مسؤوليتنا لا يتجاوز المبلغ الذي دفعته خلال الاثني عشر شهرا السابقة. إذا لم تدفع أي مبلغ، فإن إجمالي مسؤوليتنا لا يتجاوز 100 ريال سعودي.",
+          "خدمات الأطراف الثالثة: لسنا مسؤولين عن خدمات أو محتوى أو مواقع الأطراف الثالثة، بما في ذلك شبكات الإعلانات مثل Google.",
+          "الاستثناءات: لا يحد هذا الإخلاء من المسؤولية عن الاحتيال أو سوء السلوك العمدي، أو أي مسؤولية لا يجوز استبعادها بموجب الأنظمة المعمول بها.",
+          "حقوقك في بلدك: إذا كنت تعيش خارج المملكة العربية السعودية، فهذا القسم لا يلغي أي حق يمنحك إياه نظام بلدك.",
+        ]
       },
       {
         title: "15) التواصل",
@@ -140,54 +216,116 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
     sectionsEn: [
       {
         title: "1) Scope",
-        content: "This Privacy Policy explains how Hexa Out handles information when you use the game on your device in the Kingdom of Saudi Arabia."
+        content: "This Privacy Policy explains how Hexa Out handles information when you play the game on your phone, in any country."
       },
       {
         title: "2) No Account, No Sign In",
-        content: "Hexa Out does not require registration, sign up, or sign in. You can play without creating an account."
+        content: "Hexa Out does not require registration, sign up, or sign in. You can play without creating an account. The game does not ask for your name, email, location, camera, microphone, photos, or contacts."
       },
       {
-        title: "3) Information We Collect",
-        content: "Hexa Out is designed to minimize data collection. The game may handle the following:",
+        title: "3) Information the Game Handles",
+        content: "Hexa Out is designed to use as little data as possible. This is what it handles:",
         subsections: [
-          { title: "A) Information you provide", items: ["Support messages you send to us, including content you choose to share."] },
-          { title: "B) Gameplay and app data, stored locally where possible", items: ["Progress, coins, boosters, lives, settings.", "Typically stored on your device. If you delete the app or clear app data, local data may be removed."] },
-          { title: "C) Advertising and device identifiers, via Google advertising services", items: ["Hexa Out uses Google advertising services, for example Google AdMob, to show ads. These services may automatically collect:", "Device identifiers such as the Advertising ID.", "IP address, which may be used for approximate location.", "App interaction signals, such as ad views, clicks, performance, and fraud prevention signals.", "Device information, such as device type, OS version, and language.", "Ad diagnostics and measurement data."] }
+          {
+            title: "A) Information we may receive",
+            items: [
+              "If you email us for support, we receive your email address and what you write.",
+              "If you agreed in your phone's settings to share app reports with developers, Apple or Google may send us crash reports that do not name you.",
+            ]
+          },
+          {
+            title: "B) Game data, saved only on your phone",
+            items: [
+              "Finished levels, stars, best moves, hints used, coins, boosters, and settings such as sound, vibration, and language.",
+              "This data stays on your phone. The game does not send it to us, and we cannot see it.",
+              "Boosters are bought with coins from the game. Hexa Out has no purchases with real money.",
+            ]
+          },
+          {
+            title: "C) Data that goes to Google for ads",
+            items: [
+              "Hexa Out contains Google AdMob, a Google service that shows ads. The game may connect to Google when you open it and when it asks for an ad, even if no ad appears. Google may then collect:",
+              "Device or app identifiers. On iPhone, the game does not ask to track you, so Google does not get the iPhone's advertising identifier from it. On Android, this can include the Advertising ID.",
+              "IP address, which can show your approximate location.",
+              "How you use the app and its ads, such as opening the app and seeing or tapping an ad.",
+              "Device information, such as device type, system version, and language.",
+              "Crash and performance data.",
+            ]
+          },
         ],
-        bold: "Hexa Out asks Google to show non-personalized ads only. Google may use this information to measure ad performance and prevent fraud."
+        bold: "Hexa Out asks Google for non-personalized ads only. These ads are not chosen based on your past activity. Google may still use the data above to show and measure ads, limit how often an ad repeats, prevent fraud, and improve its services.",
+        link: { text: "How Google uses this data", url: "https://policies.google.com/technologies/partner-sites?hl=en" }
       },
       {
         title: "4) How We Use Information",
-        content: ["We use information to:", "Operate the game and store gameplay progress on your device.", "Provide support and respond to requests.", "Display ads, measure performance, and improve monetization.", "Maintain security, prevent fraud, and fix crashes."]
+        content: [
+          "We use information to:",
+          "Run the game and save your progress on your phone.",
+          "Answer your support messages.",
+          "Show non-personalized ads, measure them, and earn income from them.",
+          "Keep the game safe and prevent ad fraud.",
+        ]
       },
       {
-        title: "5) Legal Basis and KSA PDPL Alignment",
-        content: ["Where applicable under Saudi Arabia's Personal Data Protection Law and related regulations, we process personal data for purposes such as:", "Providing the service you requested, running the game.", "Legitimate interests, security, fraud prevention, and stability.", "Consent where required, especially for personalized advertising."]
+        title: "5) Legal Basis and Saudi PDPL",
+        content: [
+          "Saudi Arabia's Personal Data Protection Law (PDPL) applies to how we handle personal data. If you live in another country, its privacy law may also protect you. We handle personal data for these reasons:",
+          "To give you what you asked for, such as an answer to your message.",
+          "For our legitimate interests: keeping the game free through ads, safe, and protected from fraud.",
+          "To follow the law when it requires us to.",
+        ]
       },
       {
-        title: "6) Ads, Personalization, and Your Choices",
-        content: ["You can control your advertising experience:", "You can limit ad personalization at the device level, for example Android Ads settings.", "You can reset the Advertising ID in device settings.", "If you do not want targeted ads, use device controls to restrict personalization where available."]
+        title: "6) Ads and Your Choices",
+        content: [
+          "You have these choices:",
+          "You can play offline. Ads do not load without an internet connection.",
+          "On iPhone, the game never asks for permission to track you across other apps and websites.",
+          "On Android, you can delete or reset the Advertising ID in your phone's settings.",
+        ]
       },
       {
         title: "7) Sharing of Information",
-        content: ["We do not sell your personal data. We may share limited information only in these cases:", "With Google advertising services to serve and measure ads.", "With service providers that help us operate the app, such as crash reporting if used.", "If required by law, regulation, or valid legal process in Saudi Arabia.", "To protect rights, safety, and prevent fraud or abuse."]
+        content: [
+          "We do not sell your personal data. Information can reach others only in these cases:",
+          "Google, through its ads service, as explained in section 3.",
+          "Google, as our email provider, when you email us.",
+          "If the law or a valid legal order requires it.",
+          "To protect people's rights and safety, and to prevent fraud or abuse.",
+        ],
+        bold: "Apart from Google's ads service, the game has no analytics or crash reporting service."
       },
       {
         title: "8) Data Retention",
-        content: ["Local gameplay data stays on your device until you delete the app or clear app data.", "Support communications are retained as needed to resolve your request and meet legal obligations.", "Advertising data collected by Google is retained according to Google's policies."]
+        content: [
+          "How long data is kept:",
+          "Game data stays on your phone until you delete the app or clear its data. If your phone makes backups, a copy may stay in your own backup.",
+          "Reset All Progress in Settings clears your finished levels and stars, but keeps your coins and boosters.",
+          "We keep support emails for as long as we need to answer you and meet legal obligations.",
+          "Google keeps ads data according to its own policies.",
+        ]
       },
       {
         title: "9) International Transfers",
-        content: "Some service providers, including Google, may process data on servers outside Saudi Arabia. When transfers occur, processing follows applicable legal requirements and provider safeguards."
+        content: "Google may process data on servers in other countries, including outside Saudi Arabia. When that happens, applicable legal requirements and Google's safeguards apply."
       },
       {
         title: "10) Children's Privacy",
-        content: "Hexa Out is not intended for children under 13. We do not knowingly collect personal data from children under 13. If you believe a child provided personal data, contact us to request deletion.",
-        bold: "Hexa Out shows non-personalized ads only, to every player."
+        content: "Hexa Out is not intended for children under 13. We do not knowingly collect personal data from children under 13. If you believe a child sent us personal data, contact us and we will delete it.",
+        bold: "Hexa Out asks Google for non-personalized ads only, for every player."
       },
       {
         title: "11) Your Rights",
-        content: ["Depending on applicable Saudi laws and regulations, you may have rights such as:", "Access to your personal data.", "Request correction.", "Request deletion.", "Withdraw consent where processing relies on consent.", "Request information about processing and recipients."]
+        content: [
+          "Depending on the law where you live, including Saudi Arabia's PDPL, you may have the right to:",
+          "Know what personal data we hold about you and how we use it.",
+          "Get a copy of it.",
+          "Ask us to correct it.",
+          "Ask us to delete it.",
+          "Withdraw your consent, where we rely on it.",
+          "Complain to the data protection authority in your country. In Saudi Arabia, this is SDAIA.",
+        ],
+        bold: "To use these rights, email us. We hold only the messages you send us. Your game data is on your phone, and Google holds the ads data."
       },
       {
         title: "12) Security",
@@ -195,11 +333,20 @@ const PRIVACY_DATA: Record<string, PrivacyData> = {
       },
       {
         title: "13) Changes to This Policy",
-        content: "We may update this policy. The latest version will be posted in the app store listing or within the app, with an updated effective date."
+        content: "We may update this policy. The latest version is always on this page, with the date of the last update at the top. You can also open it from Settings in the game."
       },
       {
         title: "14) Liability Disclaimer",
-        content: ["To the maximum extent permitted by applicable law in the Kingdom of Saudi Arabia:", "Use at your own risk — Hexa Out is provided on an as is and as available basis. Your use of the game is at your own risk.", "No warranties — We disclaim all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non infringement, except where such disclaimers are not permitted under applicable law.", "No liability for indirect losses — We will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of profits, revenue, goodwill, business interruption, data loss, or device damage.", "Liability cap — If we are found liable, our total aggregate liability will not exceed the amount you paid in the twelve months before the event. If you did not pay any amount, our total liability will not exceed 100 SAR.", "Third party services — We are not responsible for third party services, content, or websites, including advertising networks such as Google.", "Exceptions — Nothing in this disclaimer limits liability for fraud, intentional misconduct, or any liability that cannot be excluded under applicable law."]
+        content: [
+          "To the maximum extent permitted by applicable law in the Kingdom of Saudi Arabia:",
+          "Use at your own risk: Hexa Out is provided on an as is and as available basis. Your use of the game is at your own risk.",
+          "No warranties: We disclaim all warranties, express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non infringement, except where such disclaimers are not permitted under applicable law.",
+          "No liability for indirect losses: We will not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, or any loss of profits, revenue, goodwill, business interruption, data loss, or device damage.",
+          "Liability cap: If we are found liable, our total aggregate liability will not exceed the amount you paid in the twelve months before the event. If you did not pay any amount, our total liability will not exceed 100 SAR.",
+          "Third party services: We are not responsible for third party services, content, or websites, including advertising networks such as Google.",
+          "Exceptions: Nothing in this disclaimer limits liability for fraud, intentional misconduct, or any liability that cannot be excluded under applicable law.",
+          "Your local rights: If you live outside Saudi Arabia, this section does not take away any right that your local law gives you.",
+        ]
       },
       {
         title: "15) Contact",
@@ -241,6 +388,13 @@ function renderSection(section: PrivacySection, isArabic: boolean) {
       ))}
       {section.bold && (
         <p className={`mt-2 font-semibold ${isArabic ? "font-arabic" : ""}`}>{section.bold}</p>
+      )}
+      {section.link && (
+        <p className={`mt-2 ${isArabic ? "font-arabic" : ""}`}>
+          <a href={section.link.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+            {section.link.text}
+          </a>
+        </p>
       )}
     </div>
   );
