@@ -2,5 +2,15 @@
 /            /landing/index.html   200!
 # Gurb page: the static page in the same design. /gurb/support and the privacy pages stay on the React app.
 /gurb        /landing/gurb.html    200!
-# Everything else, including /gurb, /gurb/support and every /:app/privacy-ar|en page, stays on the React app.
+# Hikmah, Hexa Out and Sehail: static pages in the same design.
+/hikmah      /landing/hikmah.html     200!
+/hexa-out    /landing/hexa-out.html   200!
+/sehail      /landing/sehail.html     200!
+# Privacy pages for Hikmah and Sehail. These addresses must never move: apps and stores link to them.
+# (/gurb/privacy-ar|en and /hexa-out/privacy-ar|en stay on the React app, untouched.)
+/hikmah/privacy-ar   /landing/hikmah-privacy-ar.html   200!
+/hikmah/privacy-en   /landing/hikmah-privacy-en.html   200!
+/sehail/privacy-ar   /landing/sehail-privacy-ar.html   200!
+/sehail/privacy-en   /landing/sehail-privacy-en.html   200!
+# Everything else, including /gurb/support, the Gurb and Hexa Out privacy pages and every /:app/privacy-ar|en page, stays on the React app.
 /*           /index.html           200
