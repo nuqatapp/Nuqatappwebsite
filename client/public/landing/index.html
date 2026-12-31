@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نقاط | تطبيقات بسيطة ليومك</title>
-<meta name="description" content="نقاط: تطبيقات سعودية بسيطة ليومك. أول تطبيقاتنا قرب: ضغطة واحدة كل يوم تطمّن اللي يحبونك.">
+<meta name="description" content="نقاط: تطبيقات وألعاب سعودية بسيطة ليومك. قرب وحكمة جاهزين الحين، وهيكسا آوت وسهيل قريباً.">
 <meta name="theme-color" content="#FBFAEB">
 <link rel="canonical" href="https://nuqat.app/">
 <meta property="og:title" content="نقاط | تطبيقات بسيطة ليومك">
-<meta property="og:description" content="تطبيقات سعودية بسيطة ليومك. أول تطبيقاتنا قرب.">
+<meta property="og:description" content="تطبيقات وألعاب سعودية بسيطة ليومك: قرب، حكمة، هيكسا آوت، وسهيل.">
 <meta property="og:image" content="https://nuqat.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نقاط | تطبيقات بسيطة ليومك">
-<meta name="twitter:description" content="تطبيقات سعودية بسيطة ليومك. أول تطبيقاتنا قرب.">
+<meta name="twitter:description" content="تطبيقات وألعاب سعودية بسيطة ليومك: قرب، حكمة، هيكسا آوت، وسهيل.">
 <meta name="twitter:image" content="https://nuqat.app/og-image.png">
 
 <link rel="icon" type="image/png" href="/landing/assets/img/favicon-256.png">
@@ -108,7 +108,8 @@ html[lang=en] .strip{font-size:13.5px}
 .appdot .c{width:22px;height:22px;border-radius:50%;flex:none;transition:transform .35s var(--ease);box-shadow:0 0 0 6px hsl(var(--ivory)),0 4px 14px hsl(var(--char)/.18)}
 .appdot.gurb .c{background:hsl(var(--burg))}
 .appdot.hikmah .c{background:hsl(var(--ochre))}
-.appdot.next .c{background:hsl(var(--ivory));border:2px dashed hsl(var(--burg)/.55);box-shadow:0 0 0 6px hsl(var(--ivory))}
+.appdot.hexa .c{background:#0E9DB8}
+.appdot.sehail .c{background:#0F5B3A}
 .appdot:hover .c,.appdot:focus-visible .c,.appdot.open .c{transform:scale(1.18)}
 .appdot .lab{display:flex;flex-direction:column;align-items:flex-start;padding:8px 14px;border-radius:16px;background:hsl(var(--ivory));box-shadow:0 0 0 1px hsl(var(--char)/.08),0 6px 20px -8px hsl(var(--char)/.25);text-align:start;white-space:nowrap}
 .appdot .nm{font-size:15px;font-weight:600;color:hsl(var(--burg));line-height:1.4}
@@ -164,13 +165,42 @@ html[lang=en] .slogan{line-height:1.25;letter-spacing:-.015em}
 .js .gurb-card:not(.in) .sc.s2{transform:translate(-40%,22px) scale(.9);opacity:0}
 .cband{grid-column:1/-1;display:block;width:min(760px,100%);height:auto;margin:4px calc(clamp(26px,3vw,40px) * -1) 0 auto;mix-blend-mode:lighten;
   -webkit-mask-image:linear-gradient(to left,#000 0,#000 40%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 40%,transparent 100%)}
-.hikmah-card{grid-column:span 7;background:hsl(var(--raised));box-shadow:inset 0 0 0 1px hsl(var(--char)/.06);min-height:300px;display:flex;flex-direction:column}
-.next-card{grid-column:span 5;border:1.5px dashed hsl(var(--burg)/.3);min-height:300px;display:flex;flex-direction:column}
+/* Hikmah: ready, so it gets a full-width card like Gurb, in its own navy and orange */
+.hikmah-card{background:#181B2E;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding-bottom:clamp(26px,3vw,40px)}
+.hikmah-card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.hikmah-card>*{position:relative}
+.hikmah-card>.screens{order:-1;padding-bottom:22px}
+.hikmah-card .screens::before{background:radial-gradient(closest-side,rgba(245,103,54,.32),transparent)}
+.hikmah-card .gnote{border-color:#F56736}
+.hikmah-card .store.solid{background:#F56736;border-color:#F56736;color:#181B2E}
+.hikmah-card .store.solid:hover{background:hsl(var(--ivory));border-color:hsl(var(--ivory))}
+.appicon{width:clamp(44px,4vw,58px);height:clamp(44px,4vw,58px);border-radius:24%;flex:none;align-self:center;display:block}
+/* Coming soon: two half-width cards, each with its own sky */
+.soon-card{grid-column:span 6;color:hsl(var(--ivory));min-height:520px;display:flex;flex-direction:column;isolation:isolate}
+.soon-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.soon-card .top{margin-bottom:0;padding-bottom:26px;z-index:2}
+.soon-card .chip{background:none;box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.soon-card .chip .dot{background:var(--accent)}
+.card.soon-card h3.t{color:hsl(var(--ivory))}
+.card.soon-card p.d{color:hsl(var(--ivory)/.78)}
+.soon-card .link-arrow{color:hsl(var(--ivory))}
+.soon-card .disc{border-color:hsl(var(--ivory)/.35)}
+.soon-card .link-arrow:hover .disc{background:var(--accent);color:#0F172A}
+.soon-card:hover .art img{transform:translateY(-6px)}
+.art{position:relative;flex:1;display:flex;justify-content:center;align-items:flex-end;direction:ltr;margin-top:30px;min-height:210px}
+.art img{transition:transform .6s var(--ease)}
+.hexa-card{background:#0F172A;--accent:#22D3EE;padding-bottom:0}
+.hexa-card::before{background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 54%,#9ee7f5,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fff,transparent),radial-gradient(1px 1px at 61% 78%,#fff,transparent),radial-gradient(1.5px 1.5px at 73% 30%,#ffd9b0,transparent),radial-gradient(1px 1px at 94% 14%,#9ee7f5,transparent),radial-gradient(70% 60% at 50% 100%,rgba(91,33,182,.5),transparent)}
+.hexa-card .art{height:270px;flex:none;margin-top:auto;overflow:hidden;align-items:flex-start;padding-top:26px;gap:0}
+.hexa-card .art img{width:44%;max-width:210px;height:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 22px 44px -18px #000}
+.hexa-card .art img+img{margin-left:-12%;margin-top:34px;opacity:.9}
+.hexa-card .art img:first-child{z-index:1}
+.sehail-card{background:#04140D;--accent:#EFCF7E}
+.sehail-card::before{background:radial-gradient(1.5px 1.5px at 9% 18%,#fff,transparent),radial-gradient(1px 1px at 22% 58%,#F9E19A,transparent),radial-gradient(1.5px 1.5px at 39% 50%,#fff,transparent),radial-gradient(1px 1px at 66% 70%,#F9E19A,transparent),radial-gradient(1.5px 1.5px at 81% 56%,#fff,transparent),radial-gradient(1px 1px at 93% 40%,#fff,transparent),linear-gradient(180deg,#020A06 0%,#04140D 45%,#0A3A27 100%)}
+.sehail-card .art{align-items:center}
+.sehail-card .art img{height:220px;width:auto;filter:drop-shadow(0 0 24px rgba(249,225,154,.35))}
 .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto;padding-bottom:40px}
 .chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:600;background:hsl(var(--ivory));box-shadow:inset 0 0 0 1px hsl(var(--char)/.1)}
-.bigdot{width:44px;height:44px;border-radius:50%;flex:none}
-.hikmah-card .bigdot{background:hsl(var(--ochre))}
-.next-card .bigdot{border:2px dashed hsl(var(--burg)/.5)}
 .card h3.t{font-size:clamp(28px,2.6vw,38px);line-height:1.3}
 html[lang=en] .card h3.t{line-height:1.1;letter-spacing:-.02em}
 .card p.d{margin:10px 0 0;color:hsl(var(--char)/.78);max-width:30rem}
@@ -196,11 +226,10 @@ footer .relief.wide{margin-right:calc(var(--gutter) * -1)!important;width:min(96
 .social span{color:hsl(var(--char)/.6)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:48px 0 32px;font-size:14px;color:hsl(var(--char)/.6)}
 .foot a:hover{color:hsl(var(--burg))}
-.foot nav{display:flex;gap:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 .relief-note{margin:0;padding:0 0 28px;font-size:13px;color:hsl(var(--char)/.55)}
 footer .relief.wide{margin-inline:0}
 
-@media (max-width:1100px){.hikmah-card,.next-card{grid-column:span 6}}
 @media (max-width:900px){
   .links{display:none}
   .hero{grid-template-columns:1fr;align-items:start;padding-bottom:0;min-height:0}
@@ -208,7 +237,8 @@ footer .relief.wide{margin-inline:0}
   .strip,.field-hint{position:static}
   .strip{margin:8px 0 40px}
   .field-hint{justify-content:center;margin-top:-20px}
-  .gurb-card{grid-template-columns:1fr}
+  .gurb-card{grid-template-columns:minmax(0,1fr)}
+  .hikmah-card>.screens{order:0}
   .screens{max-width:440px;margin-inline:auto;width:100%}
 }
 @media (max-width:640px){
@@ -217,7 +247,7 @@ footer .relief.wide{margin-inline:0}
   .hero{padding-top:104px}
   .ctas{flex-direction:column;align-items:stretch}
   .ctas .link-arrow{justify-content:center}
-  .hikmah-card,.next-card{grid-column:span 12}
+  .soon-card{grid-column:span 12;min-height:0}
   .appdot:hover .more span,.appdot:focus-visible .more span,.appdot.open .more span{width:165px}
   .follow{flex-direction:column;align-items:start}
   .foot{flex-direction:column}
@@ -249,7 +279,7 @@ footer .relief.wide{margin-inline:0}
     <div class="hero-text">
       <p class="eyebrow rise" style="--d:.12s"><span class="dot"></span><span data-t="eyebrow">كل نقطة تحكي قصة</span></p>
       <h1 id="h1"><span class="l rise" style="--d:.22s" data-t="h1a">تطبيقات بسيطة</span><span class="l l2 rise" style="--d:.32s" data-t="h1b">ليومك</span></h1>
-      <p class="sub rise" style="--d:.5s" data-t="sub">نقاط تصنع تطبيقات سعودية واضحة وسهلة. أولها قرب.</p>
+      <p class="sub rise" style="--d:.5s" data-t="sub">أصنع تطبيقات وألعاب سعودية واضحة وسهلة. قرب وحكمة جاهزين الحين، وهيكسا آوت وسهيل قريباً.</p>
       <div class="ctas rise" style="--d:.65s">
         <a class="btn" href="#apps" data-t="cta">تعرّف على التطبيقات</a>
         <a class="link-arrow" href="#app-gurb"><span data-t="getgurb">حمّل قرب</span><span class="disc"><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -260,7 +290,7 @@ footer .relief.wide{margin-inline:0}
       <div class="field" aria-hidden="true"><canvas id="fabric"></canvas></div>
       <div class="apps-layer" id="appsLayer"></div>
     </div>
-    <p class="strip rise" style="--d:.8s"><span class="dot"></span><span data-th="strip">قرب متوفر الحين على <bdi>App Store</bdi> و<bdi>Google Play</bdi></span></p>
+    <p class="strip rise" style="--d:.8s"><span class="dot"></span><span data-th="strip">قرب على <bdi>App Store</bdi> و<bdi>Google Play</bdi>، وحكمة على <bdi>hikmahgame.com</bdi></span></p>
   </section>
 
   <section class="block" id="apps" aria-label="التطبيقات">
@@ -286,18 +316,38 @@ footer .relief.wide{margin-inline:0}
         <img class="cband" src="/landing/assets/img/band-charcoal.webp" width="1123" height="117" alt="" aria-hidden="true" loading="lazy">
       </article>
 
-      <article class="card hikmah-card reveal" style="--d:.08s" id="app-hikmah">
-        <div class="top"><span class="bigdot"></span><span class="chip"><span class="dot"></span><span data-t="soon">قريباً</span></span></div>
-        <h3 class="t"><span data-t="hname">حكمة</span></h3>
-        <p class="d" data-t="hdesc">لعبة أمثال وكلمات بالعربي والإنجليزي. أكمل المثل، اكتشف معناه، وخذ لحظة لعقلك كل يوم.</p>
-        <a class="link-arrow go" href="https://hikmahgame.com" rel="noopener"><span class="ltr">hikmahgame.com</span><span class="disc"><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <article class="card gurb-card hikmah-card reveal" id="app-hikmah">
+        <div>
+          <h3><img class="appicon" src="/landing/assets/img/hikmah-icon.webp" width="58" height="58" alt=""><span data-t="hname">حكمة</span><small>Hikmah</small></h3>
+          <p class="slogan" data-t="hslogan">حرف ناقص. تحدّي كامل.</p>
+          <p class="desc" data-t="hdesc">ثلاث ألعاب أمثال وكلمات بالعربي والإنجليزي. أكمل المثل، اختبر معلوماتك، أو فك الشفرة، لحالك أو مع أصحابك.</p>
+          <p class="gnote" data-t="hnote">جاهزة للعب من المتصفح على طول، بدون تحميل.</p>
+          <div class="stores">
+            <a class="store solid" href="https://hikmahgame.com" rel="noopener"><span data-t="hplay">العب الحين</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="gmore" href="/hikmah"><span data-t="hmore">اعرف أكثر عن حكمة</span><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="screens" role="group" aria-label="لقطات من لعبة حكمة" data-tl="hScreensLabel">
+          <img class="sc side s1" src="/landing/assets/img/hikmah-letters.webp" width="484" height="992" loading="lazy" alt="لعبة الحروف الناقصة: أكمل المثل" data-ta="altLetters">
+          <img class="sc main" src="/landing/assets/img/hikmah-home.webp" width="484" height="992" loading="lazy" alt="الصفحة الأولى في حكمة" data-ta="altHome">
+          <img class="sc side s2" src="/landing/assets/img/hikmah-choice.webp" width="484" height="992" loading="lazy" alt="لعبة اختيار من متعدد: سؤال وأربع إجابات" data-ta="altChoice">
+        </div>
       </article>
 
-      <article class="card next-card reveal" style="--d:.16s" id="app-next">
-        <div class="top"><span class="bigdot"></span></div>
-        <h3 class="t" data-t="xname">النقطة الجاية</h3>
-        <p class="d" data-t="xdesc">أشتغل عليها الحين. تابعني وتعرف وش هي أول بأول.</p>
-        <a class="link-arrow go" href="#follow"><span data-t="follow">تابعني</span><span class="disc"><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <article class="card soon-card hexa-card reveal" id="app-hexa">
+        <div class="top"><img class="appicon" src="/landing/assets/img/hexa-out-icon.webp" width="58" height="58" alt=""><span class="chip"><span class="dot"></span><span data-t="soon">قريباً</span></span></div>
+        <h3 class="t" data-t="xname">هيكسا آوت</h3>
+        <p class="d" data-t="xdesc">لعبة ألغاز سداسية هادية فيها لمسة ذكية. ٣٠٠ مستوى، بالعربي والإنجليزي، وبدون إنترنت.</p>
+        <a class="link-arrow go" href="/hexa-out"><span data-t="xmore">اعرف أكثر عن هيكسا آوت</span><span class="disc"><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="art"><img src="/landing/assets/img/hexa-board.webp" width="484" height="1036" loading="lazy" alt="لوحة هيكسا آوت: قطع سداسية ملوّنة وعليها أسهم" data-ta="altBoard"><img src="/landing/assets/img/hexa-level.webp" width="484" height="1036" loading="lazy" alt="" aria-hidden="true"></div>
+      </article>
+
+      <article class="card soon-card sehail-card reveal" id="app-sehail">
+        <div class="top"><img class="appicon" src="/landing/assets/img/sehail-logo.svg" width="58" height="58" alt=""><span class="chip"><span class="dot"></span><span data-t="soon">قريباً</span></span></div>
+        <h3 class="t" data-t="sname">سهيل</h3>
+        <p class="d" data-t="sdesc">دليلك في البر والبحر: وش تاخذ، وش تنتبه له، ومن تتصل فيه. يشتغل بدون إنترنت.</p>
+        <a class="link-arrow go" href="/sehail"><span data-t="smore">اعرف أكثر عن سهيل</span><span class="disc"><svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="art"><img src="/landing/assets/img/sehail-star.svg" width="168" height="220" loading="lazy" alt="شعار سهيل: نجمة ذهبية" data-ta="altStar"></div>
       </article>
     </div>
   </section>
@@ -324,7 +374,7 @@ footer .relief.wide{margin-inline:0}
   </div>
   <div class="foot">
     <span>© 2026 <span data-t="brand">نقاط</span> · <span class="ltr">nuqat.app</span></span>
-    <nav aria-label="Legal"><a id="support" href="/gurb/support" data-t="support">دعم قرب</a><a id="privacy" href="/gurb/privacy-ar" data-t="privacy">سياسة خصوصية قرب</a></nav>
+    <nav aria-label="Legal"><span data-t="privacy">سياسة الخصوصية:</span><a data-p="gurb" data-t="gname" href="/gurb/privacy-ar">قرب</a><a data-p="hikmah" data-t="hname" href="/hikmah/privacy-ar">حكمة</a><a data-p="hexa-out" data-t="xname" href="/hexa-out/privacy-ar">هيكسا آوت</a><a data-p="sehail" data-t="sname" href="/sehail/privacy-ar">سهيل</a><a id="support" href="/gurb/support" data-t="support">دعم قرب</a></nav>
   </div>
   <img class="relief wide" src="/landing/assets/img/relief-medium-fade.webp" width="1194" height="273" alt="" aria-hidden="true" loading="lazy">
   <p class="relief-note" data-t="reliefNote">النقش مستوحى من زخارف أبواب ونوافذ الباحة.</p>
@@ -332,36 +382,37 @@ footer .relief.wide{margin-inline:0}
 
 <script>
 (function(){
-  // Existing Gurb privacy pages. The apps link to these addresses, so they must never move.
-  var PRIVACY_URL = {ar:"/gurb/privacy-ar", en:"/gurb/privacy-en"};
+  // Privacy pages live at /<app>/privacy-ar and /<app>/privacy-en. The apps link to these addresses, so they must never move.
 
   var T = {
     ar:{title:"نقاط | تطبيقات بسيطة ليومك",toggle:"EN",toggleLabel:"Switch to English",
       n1:"التطبيقات",n2:"الفكرة",n3:"تابعني",getgurb:"حمّل قرب",eyebrow:"كل نقطة تحكي قصة",
       h1a:"تطبيقات بسيطة",h1b:"ليومك",
-      sub:"نقاط تصنع تطبيقات سعودية واضحة وسهلة. أولها قرب.",
-      cta:"تعرّف على التطبيقات",strip:"قرب متوفر الحين على <bdi>App Store</bdi> و<bdi>Google Play</bdi>",hint:"كل نقطة ملوّنة تطبيق",
+      sub:"أصنع تطبيقات وألعاب سعودية واضحة وسهلة. قرب وحكمة جاهزين الحين، وهيكسا آوت وسهيل قريباً.",
+      cta:"تعرّف على التطبيقات",strip:"قرب على <bdi>App Store</bdi> و<bdi>Google Play</bdi>، وحكمة على <bdi>hikmahgame.com</bdi>",hint:"كل نقطة ملوّنة تطبيق",
       ak:"النقاط حتى الآن",ah:"تطبيقات صغيرة، لأيام عادية.",anote:"كل تطبيق هنا جا من شي عشته أو شي أحبه. بعضها متوفر الحين، وبعضها في الطريق.",
       gname:"قرب",gslogan:"مهما تبعد، خلك قرب اللي يحبونك",gdesc:"ضغطة واحدة كل يوم تطمّن اللي يحبونك إنك بخير. وإذا فاتتك، يوصل تنبيه للأشخاص اللي اخترتهم.",gmore:"اعرف أكثر عن قرب",gnote:"قرب يضيف طمأنينة ليومك وتواصلك مع أهلك.",gdisc:"قرب ليس خدمة طوارئ أو نظام تنبيه طبي. في حالات الطوارئ، اتصل بخدمات الطوارئ المحلية.",gring:"لمسة وحدة كل 24 ساعة",
-      soon:"قريباً",hname:"حكمة",hdesc:"لعبة أمثال وكلمات بالعربي والإنجليزي. أكمل المثل، اكتشف معناه، وخذ لحظة لعقلك كل يوم.",
-      xname:"النقطة الجاية",xdesc:"أشتغل عليها الحين. تابعني وتعرف وش هي أول بأول.",follow:"تابعني",
+      soon:"قريباً",hname:"حكمة",hslogan:"حرف ناقص. تحدّي كامل.",hdesc:"ثلاث ألعاب أمثال وكلمات بالعربي والإنجليزي. أكمل المثل، اختبر معلوماتك، أو فك الشفرة، لحالك أو مع أصحابك.",hnote:"جاهزة للعب من المتصفح على طول، بدون تحميل.",hplay:"العب الحين",hmore:"اعرف أكثر عن حكمة",hScreensLabel:"لقطات من لعبة حكمة",altLetters:"لعبة الحروف الناقصة: أكمل المثل",altHome:"الصفحة الأولى في حكمة",altChoice:"لعبة اختيار من متعدد: سؤال وأربع إجابات",
+      xname:"هيكسا آوت",xdesc:"لعبة ألغاز سداسية هادية فيها لمسة ذكية. ٣٠٠ مستوى، بالعربي والإنجليزي، وبدون إنترنت.",xmore:"اعرف أكثر عن هيكسا آوت",altBoard:"لوحة هيكسا آوت: قطع سداسية ملوّنة وعليها أسهم",
+      sname:"سهيل",sdesc:"دليلك في البر والبحر: وش تاخذ، وش تنتبه له، ومن تتصل فيه. يشتغل بدون إنترنت.",smore:"اعرف أكثر عن سهيل",altStar:"شعار سهيل: نجمة ذهبية",
       ik:"الفكرة",idea:"نقاط فكرة بسيطة: كل تطبيق نقطة في نسيج أفكاري. <span>نقطة لشي يهمني، ونقطة لشي أحبه، ونقطة لشي ودّي يصير أسهل.</span> والتقنية اليوم قرّبت صنعها.",
-      fk:"تابعني",fh:"أي نقطة تطلع، تشوفها هناك أول.",brand:"نقاط",privacy:"سياسة خصوصية قرب",support:"دعم قرب",reliefNote:"النقش مستوحى من زخارف أبواب ونوافذ الباحة.",screensLabel:"لقطات من تطبيق قرب",altBackers:"شاشة السند: الأشخاص اللي يوصلهم التنبيه",altCheckin:"شاشة قرب: زر تسجيل الحضور والوقت المتبقي",altCare:"شاشة رعايتي: اللي أنت سند لهم وآخر تسجيل",
-      dots:{gurb:["قرب","متوفر الحين","ضغطة واحدة كل يوم تطمّن اللي يحبونك."],hikmah:["حكمة","قريباً","لعبة أمثال وكلمات، حكمة صغيرة كل يوم."],next:["النقطة الجاية","أشتغل عليها","تابعني وتعرف وش هي أول بأول."]}},
+      fk:"تابعني",fh:"أي نقطة تطلع، تشوفها هناك أول.",brand:"نقاط",privacy:"سياسة الخصوصية:",support:"دعم قرب",reliefNote:"النقش مستوحى من زخارف أبواب ونوافذ الباحة.",screensLabel:"لقطات من تطبيق قرب",altBackers:"شاشة السند: الأشخاص اللي يوصلهم التنبيه",altCheckin:"شاشة قرب: زر تسجيل الحضور والوقت المتبقي",altCare:"شاشة رعايتي: اللي أنت سند لهم وآخر تسجيل",
+      dots:{gurb:["قرب","متوفر الحين","ضغطة واحدة كل يوم تطمّن اللي يحبونك."],hikmah:["حكمة","جاهزة للعب","ثلاث ألعاب أمثال وكلمات، لحالك أو مع أصحابك."],hexa:["هيكسا آوت","قريباً","لعبة ألغاز سداسية هادية فيها لمسة ذكية."],sehail:["سهيل","قريباً","دليلك في البر والبحر."]}},
     en:{title:"Nuqat | Simple apps for your day",toggle:"عربي",toggleLabel:"التبديل إلى العربية",
       n1:"Apps",n2:"The idea",n3:"Follow",getgurb:"Get Gurb",eyebrow:"Every dot tells a story",
       h1a:"Simple apps",h1b:"for your day.",
-      sub:"Nuqat makes clear, easy Saudi apps. The first is Gurb.",
-      cta:"Meet the apps",strip:"Gurb is out now on the App Store and Google Play",hint:"Each coloured dot is an app",
+      sub:"I make clear, easy Saudi apps and games. Gurb and Hikmah are ready now. Hexa Out and Sehail are coming soon.",
+      cta:"Meet the apps",strip:"Gurb is on the App Store and Google Play. Hikmah is at hikmahgame.com",hint:"Each coloured dot is an app",
       ak:"The dots so far",ah:"Small apps for ordinary days.",anote:"Each app here came from something I lived or something I love. Some are out now, some are on the way.",
       gname:"Gurb",gslogan:"However far you go, stay close to the people who love you.",gdesc:"One tap a day tells the people who love you that you're okay. If you miss it, the people you chose get an alert.",gmore:"More about Gurb",gnote:"Gurb adds peace of mind to your day and to staying in touch with your family.",gdisc:"Gurb is not an emergency service or a medical alert system. In an emergency, call your local emergency services.",gring:"One tap every 24 hours",
-      soon:"Coming soon",hname:"Hikmah",hdesc:"A game of proverbs and words in Arabic and English. Finish the proverb, find its meaning, and give your mind a moment every day.",
-      xname:"The next dot",xdesc:"I'm working on it now. Follow along and you'll see it first.",follow:"Follow along",
+      soon:"Coming soon",hname:"Hikmah",hslogan:"Small puzzle. Big aha!",hdesc:"Three games of proverbs and words in Arabic and English. Complete the proverb, test what you know, or crack the code, alone or with friends.",hnote:"Ready to play right in your browser, nothing to download.",hplay:"Play now",hmore:"More about Hikmah",hScreensLabel:"Screens from the Hikmah game",altLetters:"Missing Letters: complete the proverb",altHome:"Hikmah home page",altChoice:"Multiple Choice: a question with four answers",
+      xname:"Hexa Out",xdesc:"A calm hexagon puzzle with a clever twist. 300 levels, in Arabic and English, and it plays offline.",xmore:"More about Hexa Out",altBoard:"A Hexa Out board: coloured hexagon tiles with arrows",
+      sname:"Sehail",sdesc:"Your guide to the desert and the sea: what to pack, what to watch for, and who to call. It works offline.",smore:"More about Sehail",altStar:"The Sehail logo: a gold star",
       ik:"The idea",idea:"Nuqat is a simple idea: every app is a dot in the fabric of my thoughts. <span>One for something I care about, one for something I love, one for something I wish were easier.</span> Today's technology puts making them within reach.",
-      fk:"Follow",fh:"Every dot shows up there first.",brand:"Nuqat",privacy:"Gurb privacy policy",support:"Gurb support",reliefNote:"The relief is inspired by the carved doors and windows of Al-Baha.",screensLabel:"Screens from the Gurb app",altBackers:"Gurb backers screen: the people who get the alert",altCheckin:"Gurb home screen: the check-in button and time left",altCare:"Gurb my care screen: the people you back and their last check-in",
-      dots:{gurb:["Gurb","Out now","One tap a day to reassure the people who love you."],hikmah:["Hikmah","Coming soon","Proverbs and words: a little wisdom every day."],next:["The next dot","In the making","Follow along and you'll see it first."]}}
+      fk:"Follow",fh:"Every dot shows up there first.",brand:"Nuqat",privacy:"Privacy policy:",support:"Gurb support",reliefNote:"The relief is inspired by the carved doors and windows of Al-Baha.",screensLabel:"Screens from the Gurb app",altBackers:"Gurb backers screen: the people who get the alert",altCheckin:"Gurb home screen: the check-in button and time left",altCare:"Gurb my care screen: the people you back and their last check-in",
+      dots:{gurb:["Gurb","Out now","One tap a day to reassure the people who love you."],hikmah:["Hikmah","Ready to play","Three games of proverbs and words, alone or with friends."],hexa:["Hexa Out","Coming soon","A calm hexagon puzzle with a clever twist."],sehail:["Sehail","Coming soon","Your guide to the desert and the sea."]}}
   };
-  var APPS=[{id:"gurb",fx:.3,fy:.3,mx:.12,my:.2,href:"#app-gurb"},{id:"hikmah",fx:.56,fy:.52,mx:.36,my:.5,href:"#app-hikmah"},{id:"next",fx:.34,fy:.76,mx:.14,my:.8,href:"#app-next"}];
+  var APPS=[{id:"gurb",fx:.3,fy:.22,mx:.12,my:.14,href:"#app-gurb"},{id:"hikmah",fx:.56,fy:.42,mx:.4,my:.38,href:"#app-hikmah"},{id:"hexa",fx:.32,fy:.62,mx:.14,my:.62,href:"#app-hexa"},{id:"sehail",fx:.56,fy:.8,mx:.4,my:.86,href:"#app-sehail"}];
 
   var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -381,7 +432,7 @@ footer .relief.wide{margin-inline:0}
     lang=l; var d=T[l], r=document.documentElement; r.lang=l; r.dir=l==="ar"?"rtl":"ltr"; document.title=d.title;
     $$("[data-t]").forEach(function(el){var k=el.getAttribute("data-t"); if(d[k]!=null) el.textContent=d[k]});
     $$("[data-th]").forEach(function(el){var k=el.getAttribute("data-th"); if(d[k]!=null) el.innerHTML=d[k]});
-    $("#privacy").href=PRIVACY_URL[l];
+    $$("[data-p]").forEach(function(el){el.href="/"+el.getAttribute("data-p")+"/privacy-"+l});
     $$("[data-ta]").forEach(function(el){var k=el.getAttribute("data-ta"); if(d[k]!=null) el.alt=d[k]});
     $$("[data-tl]").forEach(function(el){var k=el.getAttribute("data-tl"); if(d[k]!=null) el.setAttribute("aria-label",d[k])});
     var b=$("#lang"); b.textContent=d.toggle; b.setAttribute("aria-label",d.toggleLabel); b.lang=l==="ar"?"en":"ar";
